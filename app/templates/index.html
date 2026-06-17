@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sentiment Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="main">
+        <h1>Sentiment Analysis</h1>
+
+        <form method="POST">
+            <div class="label">
+                <label>Enter Text</label>
+            </div>
+
+            <textarea
+                name="statement"
+                placeholder="Enter a sentence"
+                class="text"
+                required
+            ></textarea>
+
+            <br>
+
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if result %}
+        <div class="result" id="result">
+            <p>Result</p>
+            <h2 class="rezults">{{ result }}</h2>
+        </div>
+        {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='style.js') }}"></script>
+</body>
+</html>
